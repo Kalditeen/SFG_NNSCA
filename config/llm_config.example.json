@@ -1,0 +1,9 @@
+{
+  "api_base": "https://api.deepseek.com",
+  "api_key": "YOUR_DEEPSEEK_API_KEY",
+  "model": "deepseek-chat",
+  "temperature": 0.0,
+  "timeout_seconds": 120.0,
+  "max_retries": 2,
+  "verify_tls": true
+}

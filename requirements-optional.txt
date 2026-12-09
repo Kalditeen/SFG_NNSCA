@@ -1,0 +1,6 @@
+# These accelerators are optional. The runner falls back to SymPy when they
+# are absent, but the full 6000-candidate DP run is substantially faster with
+# symox and simplipy installed.
+symox==0.1.2
+simplipy==0.14.8
+jax>=0.4
