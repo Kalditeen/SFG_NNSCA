@@ -40,6 +40,7 @@ from pdes.gardner import GARDNER_RUNTIME, gardner_residual  # noqa: E402
 from pdes.kdv import KDV_RUNTIME  # noqa: E402
 from pdes.mch import MCH_RUNTIME  # noqa: E402
 from pdes.dp import DP_RUNTIME  # noqa: E402
+from pdes.kairatx import KAIRATX_RUNTIME  # noqa: E402
 from sfg.candidate_manager import CandidateManager  # noqa: E402
 from sfg.fast_simplify import fast_expand, preload_simplipy_engine  # noqa: E402
 from sfg.nnsca_cascade import build_nnsca_cascade  # noqa: E402
@@ -78,6 +79,12 @@ PDE_CONFIG = {
         "equation": DP_RUNTIME.equation,
         "report_title": "DP LLM Factorization Report",
         "results_root": REPO_ROOT / "results" / "dp_nnsca_factor",
+    },
+    "kairatx": {
+        "runtime": KAIRATX_RUNTIME,
+        "equation": KAIRATX_RUNTIME.equation,
+        "report_title": "Kairat-X LLM Factorization Report",
+        "results_root": REPO_ROOT / "results" / "kairatx_nnsca_factor",
     },
 }
 
@@ -594,7 +601,7 @@ def _write_artifacts(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="LLM factorization run")
-    parser.add_argument("--pde", choices=["gardner", "ch", "kdv", "mch", "dp"], default="gardner")
+    parser.add_argument("--pde", choices=["gardner", "ch", "kdv", "mch", "dp", "kairatx"], default="gardner")
     parser.add_argument("--num-attempts", type=int, default=3)
     parser.add_argument("--extract-timeout", type=float, default=120.0)
     parser.add_argument("--solve-timeout", type=float, default=300.0)

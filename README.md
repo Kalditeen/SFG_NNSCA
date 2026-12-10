@@ -146,3 +146,6 @@ pytest tests/test_v20_factorization.py -q
   `.gitignore` 中排除。
 - `symox` 和 `simplipy` 是可选加速依赖，缺失时会自动回退到 SymPy。
 - DP 默认不调用 LLM，不需要配置 API Key 也能完整运行。
+
+Kairat-X 方程的入口是 `scripts/run_kairatx_nnsca_factor.py`，标准形式为
+`q_tt + q_xxxt - 3*(q_x*q_t)_x = 0`，默认参数与 DP 全量运行保持一致。
